@@ -8,9 +8,24 @@
 <body>
 
     <header class="hero">
-        <div class="container">
+        <div class="container header-inner">
             <h1>Welcome to My Portfolio</h1>
             <p>Web制作を学んでいる大学生エンジニアです。<br>丁寧なコーディングを心がけています。</p>
+
+        <button class="hamburger" id="js-hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="global-nav" id="js-nav">
+            <ul>
+                <li><a href="#">About</a></li>
+                <li><a href="#">Skills</a></li>
+                <li><a href="#">Works</a></li>
+                <li><a href="#">Contact</a></li>
+            </ul>
+        </nav>
         </div>
     </header>
 
@@ -48,6 +63,30 @@
             <a href="mailto:gundamzeon0202@gmail.com">gundamzeon0202@gmail.com</a>
         </div>
     </footer>
+<script>
+    // C言語プログラマーのための解説付きJS
 
+    // 1. 変数宣言（ポインタの取得）
+    // HTMLの中から id="js-hamburger" を探して、その場所(アドレス)を hamburger 変数に入れる
+    // C言語でいう FILE *fp = fopen("js-hamburger", "r"); のようなイメージ
+    const hamburger = document.getElementById('js-hamburger');
+    
+    // id="js-nav" の場所を nav 変数に入れる
+    const nav = document.getElementById('js-nav');
+
+    // 2. イベントリスナ（割り込み処理）
+    // ボタン(hamburger)が 'click' されたら、{ ... } の中の関数を実行せよ
+    hamburger.addEventListener('click', function() {
+
+        // 3. クラスの付け替え（フラグ反転）
+        // toggleとは「スイッチ」のこと。
+        // class="active" が無ければ付ける、有れば外す。
+        // C言語でいう flags ^= MASK_ACTIVE; （排他的論理和でのビット反転）と同じ動き。
+        
+        hamburger.classList.toggle('active'); // ボタンをバツ印にする
+        nav.classList.toggle('active');       // メニューを画面内に出す
+
+    });
+</script>
 </body>
 </html>
